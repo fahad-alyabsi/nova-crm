@@ -18,7 +18,7 @@ import { Row, Store } from '../core/store';
     <section (dragover)="$event.preventDefault()" (drop)="drop(c)">
       <div class="row"><h2>{{ c }} <em>{{ of(c).length }}</em></h2><span>
         <button class="icon" [attr.aria-label]="'Add to ' + c" (click)="edit(undefined, c)"><i class="pi pi-plus"></i></button>
-        <button class="icon" title="Sort by due date" aria-label="Sort by due date" (click)="sorted.set(!sorted())"><i class="pi pi-ellipsis-v"></i></button></span></div>
+      </span></div>
       @for (t of of(c); track t.id) { <button class="task" draggable="true" (dragstart)="dragged = t" (click)="edit(t)">
         <span class="title">{{ t['name'] }}</span>
         <span class="chips">@for (g of list(t['tags']); track g) { <em class="tag" [style.color]="color(g)">{{ g }}</em> }</span>
